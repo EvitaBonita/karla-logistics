@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO — text z docs/content-source.md -->
+  <title>Karla Logistic — Pallet Storage in Bruntál | Moravian-Silesian Region, Czech Republic</title>
+  <meta name="description" content="Modern pallet storage for manufacturing companies from the region and from Poland. Capacity of 11,000 pallet spaces, ISO 9001 certified. Bruntál, Moravian-Silesian Region, Czech Republic.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://karla-logistics.cz/en/">
+  <link rel="alternate" hreflang="cs" href="https://karla-logistics.cz/">
+  <link rel="alternate" hreflang="pl" href="https://karla-logistics.cz/pl/">
+  <link rel="alternate" hreflang="en" href="https://karla-logistics.cz/en/">
+  <link rel="alternate" hreflang="x-default" href="https://karla-logistics.cz/">
+
+  <!-- OpenGraph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="en_GB">
+  <meta property="og:title"       content="Karla Logistic — Pallet Storage in Bruntál">
+  <meta property="og:description" content="Modern pallet storage for manufacturing companies from the region and from Poland. Capacity of 11,000 pallet spaces, ISO 9001.">
+  <meta property="og:url"         content="https://karla-logistics.cz/en/">
+  <meta property="og:site_name"   content="Karla Logistic">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN (Play CDN — pouze pro vývoj; pro prod nahradit build toolem) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-red':   '#E01020',
+            'brand-black': '#181818',
+            'brand-gray':  '#505050',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: {
+            container: '72rem',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --red:     #E01020;
+      --black:   #181818;
+      --gray:    #505050;
+      --red-hover: #C00E1C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Globální focus styl (WCAG) */
+    *:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    /* Scrim nad videem — zajišťuje kontrast 4.5:1 pro bílý text */
+    .hero-scrim {
+      background: linear-gradient(
+        160deg,
+        rgba(24, 24, 24, 0.82) 0%,
+        rgba(24, 24, 24, 0.65) 60%,
+        rgba(24, 24, 24, 0.75) 100%
+      );
+    }
+
+    /* Mobilní menu transition */
+    #mobile-menu {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Formulář — placeholder barva */
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-input:focus { border-color: var(--red); outline: none; }
+
+    /* Honeypot */
+    .hp-field { position: absolute; left: -9999px; }
+
+    /* Poloha grid */
+
+    /* ── Scroll reveal ────────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      [data-reveal="left"]  { transform: translateX(-36px); }
+      [data-reveal="right"] { transform: translateX(36px);  }
+      [data-reveal].is-visible { opacity: 1; transform: none; }
+
+      [data-delay="1"] { transition-delay: 0.12s; }
+      [data-delay="2"] { transition-delay: 0.24s; }
+      [data-delay="3"] { transition-delay: 0.36s; }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-[#181818] antialiased">
+
+  <!-- ===================== NAVIGACE ===================== -->
+  <header>
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 bg-[#181818]/95 backdrop-blur-sm border-b border-white/10"
+      aria-label="Main navigation"
+    >
+      <div class="max-w-container mx-auto px-4 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+          <!-- Logo -->
+          <a href="#hero" class="flex items-center gap-3 flex-shrink-0" aria-label="Karla Logistic — back to top">
+            <img
+              src="../KARLA LOGO.png"
+              alt="Karla Logistic"
+              class="h-8 w-auto"
+              width="32" height="32"
+            >
+            <span class="text-white font-semibold text-sm tracking-wide leading-none">
+              Karla<br><span class="text-[#E01020]">Logistics</span>
+            </span>
+          </a>
+
+          <!-- Desktop navigace -->
+          <div class="hidden md:flex items-center gap-7 text-sm text-white/75 font-medium">
+            <a href="#o-skladu"       class="hover:text-white transition-colors duration-150">About</a>
+            <a href="#infrastruktura" class="hover:text-white transition-colors duration-150">Infrastructure</a>
+            <a href="#poloha"         class="hover:text-white transition-colors duration-150">Location</a>
+            <a href="#klienti"        class="hover:text-white transition-colors duration-150">Clients</a>
+          </div>
+
+          <!-- CTA + hamburger -->
+          <div class="flex items-center gap-3">
+            <!-- Přepínač jazyka (desktop) -->
+            <div class="hidden md:flex items-center gap-1.5 text-xs font-semibold mr-2" aria-label="Language" role="group">
+              <a href="../" hreflang="cs" lang="cs" class="text-white/60 hover:text-white transition-colors duration-150" aria-label="Česká verze">CZ</a>
+              <span class="text-white/30" aria-hidden="true">|</span>
+              <a href="../pl/" hreflang="pl" lang="pl" class="text-white/60 hover:text-white transition-colors duration-150" aria-label="Wersja polska">PL</a>
+              <span class="text-white/30" aria-hidden="true">|</span>
+              <span class="text-white" aria-current="page">EN</span>
+            </div>
+            <a
+              href="#kontakt"
+              class="bg-[#E01020] text-white text-sm font-semibold px-5 py-2.5 hover:bg-[#C00E1C] transition-colors duration-150"
+            >
+              Contact us
+            </a>
+            <!-- Hamburger (mobile) -->
+            <button
+              id="menu-btn"
+              class="md:hidden text-white p-2 hover:text-[#E01020] transition-colors"
+              aria-label="Open navigation"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+          <div class="flex flex-col py-3 gap-1 border-t border-white/10">
+            <a href="#o-skladu"       class="text-white/80 hover:text-white px-2 py-2.5 text-sm font-medium transition-colors" onclick="closeMenu()">About</a>
+            <a href="#infrastruktura" class="text-white/80 hover:text-white px-2 py-2.5 text-sm font-medium transition-colors" onclick="closeMenu()">Infrastructure</a>
+            <a href="#poloha"         class="text-white/80 hover:text-white px-2 py-2.5 text-sm font-medium transition-colors" onclick="closeMenu()">Location</a>
+            <a href="#klienti"        class="text-white/80 hover:text-white px-2 py-2.5 text-sm font-medium transition-colors" onclick="closeMenu()">Clients</a>
+            <a href="../" hreflang="cs" lang="cs" class="text-white/80 hover:text-white px-2 py-2.5 text-sm font-medium transition-colors border-t border-white/10 mt-1 pt-3">Čeština (CZ)</a>
+            <a href="../pl/" hreflang="pl" lang="pl" class="text-white/80 hover:text-white px-2 py-2.5 text-sm font-medium transition-colors">Polski (PL)</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex items-center overflow-hidden"
+      aria-label="Introduction — Karla Logistic"
+    >
+      <!-- Video pozadí -->
+      <video
+        class="absolute inset-0 w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+        preload="auto"
+      >
+        <source src="../video-hero.mp4" type="video/mp4">
+      </video>
+
+      <!-- Scrim (kontrast ≥ 4.5:1 pro bílý text) -->
+      <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
+
+      <!-- Obsah -->
+      <div class="relative z-10 max-w-container mx-auto px-4 lg:px-8 pt-28 pb-20 w-full">
+        <div class="max-w-2xl">
+          <!-- Eyebrow label -->
+          <div
+            class="inline-flex items-center gap-2 mb-6"
+            aria-hidden="true"
+          >
+            <span class="block w-8 h-px bg-[#E01020]"></span>
+            <span class="text-[#E01020] text-xs font-semibold uppercase tracking-widest">Karla Logistic</span>
+          </div>
+
+          <!-- H1 — pouze jednou na stránce -->
+          <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-white leading-tight mb-6">
+            Store smart in the heart of the Moravian-Silesian Region.
+          </h1>
+
+          <p class="text-lg md:text-xl text-white/85 leading-relaxed mb-10 max-w-xl">
+            We provide modern pallet storage for manufacturing companies from the Czech Republic and Poland – reliably, safely and with enough capacity for your growth.
+          </p>
+
+          <a
+            href="#kontakt"
+            class="inline-block bg-[#E01020] text-white font-semibold px-8 py-4 text-base hover:bg-[#C00E1C] transition-colors duration-150"
+          >
+            Contact us
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indikátor -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:block" aria-hidden="true">
+        <div class="w-px h-12 bg-gradient-to-b from-white/0 to-white/40 mx-auto"></div>
+      </div>
+    </section>
+
+    <!-- ===================== O SKLADU ===================== -->
+    <section
+      id="o-skladu"
+      class="py-20 lg:py-28 bg-white"
+      aria-labelledby="h2-o-skladu"
+    >
+      <div class="max-w-container mx-auto px-4 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+          <!-- Text -->
+          <div data-reveal="left">
+            <h2
+              id="h2-o-skladu"
+              class="text-3xl lg:text-4xl font-bold text-[#E01020] mb-12 leading-tight"
+            >
+              Karla Logistics
+            </h2>
+            <p class="text-[#505050] leading-relaxed text-lg">
+              The Karla Logistic logistics centre is located in Bruntál, a strategic location in the Moravian-Silesian Region close to the Polish border.
+            </p>
+          </div>
+
+          <!-- Zvýrazněný text -->
+          <div class="border-l-4 border-[#E01020] pl-8 py-2" data-reveal="right">
+            <p class="text-[#181818] text-xl lg:text-2xl font-semibold leading-snug">
+              In our warehouse hall with a stable environment, we store materials on Euro pallets as well as non-standard pallets. A modern racking system provides safe storage for manufacturing and industrial companies.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INFRASTRUKTURA ===================== -->
+    <section
+      id="infrastruktura"
+      class="relative py-20 lg:py-28 overflow-hidden"
+      aria-labelledby="h2-infrastruktura"
+    >
+      <!-- Pozadí: parallax fotka skladu -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 parallax-bg"
+        style="background-image: url('../photos/web/20260412_101211_KOZ_A7408270.jpg'); background-attachment: fixed; background-size: cover; background-position: center;"
+      ></div>
+      <!-- Černý overlay 70 % -->
+      <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-container mx-auto px-4 lg:px-8">
+
+        <div class="mb-12" data-reveal>
+          <p class="text-[#E01020] text-xs font-semibold uppercase tracking-widest mb-3">Facilities</p>
+          <h2
+            id="h2-infrastruktura"
+            class="text-3xl lg:text-4xl font-bold text-white"
+          >
+            Warehouse infrastructure
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10" data-reveal data-delay="1">
+
+          <!-- Kapacita -->
+          <div class="bg-transparent p-10 lg:p-12 flex flex-col">
+            <div class="min-h-[4.5rem] lg:min-h-[5rem] flex items-start">
+              <div class="text-white text-4xl lg:text-5xl font-extrabold leading-none tracking-tight whitespace-nowrap" data-countup="11000" data-format="thousands">11,000</div>
+            </div>
+            <div class="mt-3">
+              <div class="text-white font-semibold">Capacity</div>
+              <div class="text-white/60 text-sm mt-0.5">pallet spaces</div>
+            </div>
+          </div>
+
+          <!-- ISO 9001 -->
+          <div class="bg-transparent p-10 lg:p-12 flex flex-col">
+            <div class="min-h-[4.5rem] lg:min-h-[5rem] flex items-start">
+              <div class="text-white text-4xl lg:text-5xl font-extrabold leading-none tracking-tight whitespace-nowrap" data-countup="9001" data-format="iso">ISO 9001</div>
+            </div>
+            <div class="mt-3">
+              <div class="text-white font-semibold">Quality certificate</div>
+              <div class="text-white/60 text-sm mt-0.5">management system</div>
+            </div>
+          </div>
+
+          <!-- 15 let -->
+          <div class="bg-transparent p-10 lg:p-12 flex flex-col">
+            <div class="min-h-[4.5rem] lg:min-h-[5rem] flex items-start">
+              <div class="text-white text-4xl lg:text-5xl font-extrabold leading-none tracking-tight whitespace-nowrap" data-countup="15">15</div>
+            </div>
+            <div class="mt-3">
+              <div class="text-white font-semibold">Years of experience</div>
+              <div class="text-white/60 text-sm mt-0.5">in logistics and warehousing</div>
+            </div>
+          </div>
+
+          <!-- Vytíženost -->
+          <div class="bg-transparent p-10 lg:p-12 flex flex-col">
+            <div class="min-h-[4.5rem] lg:min-h-[5rem] flex items-start">
+              <div class="text-[#E01020] text-4xl lg:text-5xl font-extrabold leading-none tracking-tight whitespace-nowrap" data-countup="60" data-format="percent">60%</div>
+            </div>
+            <div class="mt-3">
+              <div class="text-white font-semibold">Current occupancy</div>
+              <div class="text-white/60 text-sm mt-0.5">free capacity available</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== POLOHA ===================== -->
+    <section
+      id="poloha"
+      class="relative py-20 lg:py-28 bg-white overflow-hidden"
+      aria-labelledby="h2-poloha"
+    >
+      <!-- Mapa Bruntálu a okolí — jemné pozadí -->
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <img
+          src="https://staticmap.openstreetmap.de/staticmap.php?center=49.988,17.464&zoom=10&size=1400x650&maptype=mapnik"
+          alt=""
+          class="w-full h-full object-cover object-center grayscale opacity-[0.12]"
+          loading="lazy"
+          decoding="async"
+        >
+        <!-- Bílý overlay pro kontrast textu ≥ 4.5:1 -->
+        <div class="absolute inset-0 bg-white/82"></div>
+      </div>
+
+      <div class="max-w-container mx-auto px-4 lg:px-8 mb-12" data-reveal>
+        <p class="text-[#E01020] text-xs font-semibold uppercase tracking-widest mb-3">Transport links</p>
+        <h2
+          id="h2-poloha"
+          class="text-3xl lg:text-4xl font-bold text-[#181818]"
+        >
+          Location and transport accessibility
+        </h2>
+      </div>
+
+      <div class="max-w-container mx-auto px-4 lg:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+          <div class="border-l-2 border-[#E01020] pl-5 py-2" data-reveal>
+            <span class="bg-[#E01020] text-white text-xs font-bold px-2 py-0.5 uppercase tracking-wider inline-block mb-2">D1</span>
+            <div class="font-bold text-[#181818] text-lg leading-snug mb-2">Opava bypass</div>
+            <p class="text-[#505050] text-sm leading-relaxed">A direct connection towards Opava and on to the D1 motorway makes it easy to distribute goods throughout Moravia.</p>
+          </div>
+
+          <div class="border-l-2 border-[#181818]/20 pl-5 py-2" data-reveal data-delay="1">
+            <span class="bg-[#181818] text-white text-xs font-bold px-2 py-0.5 uppercase tracking-wider inline-block mb-2">69 KM</span>
+            <div class="font-bold text-[#181818] text-lg leading-snug mb-2">Ostrava agglomeration</div>
+            <p class="text-[#505050] text-sm leading-relaxed">Efficient service to large industrial and logistics sites across the whole region.</p>
+          </div>
+
+          <div class="border-l-2 border-[#E01020] pl-5 py-2" data-reveal data-delay="2">
+            <span class="bg-[#E01020] text-white text-xs font-bold px-2 py-0.5 uppercase tracking-wider inline-block mb-2">PL</span>
+            <div class="font-bold text-[#181818] text-lg leading-snug mb-2">Polish border – Głubczyce / Pietrowice (approx. 35–40 km)</div>
+            <p class="text-[#505050] text-sm leading-relaxed">Connection to the I/45 road and the former Krnov – Pietrowice border crossing, from where Polish road no. 38 continues towards Głubczyce.</p>
+          </div>
+
+          <div class="border-l-2 border-[#181818]/20 pl-5 py-2" data-reveal data-delay="3">
+            <span class="bg-[#181818] text-white text-xs font-bold px-2 py-0.5 uppercase tracking-wider inline-block mb-2">I/45 · I/11</span>
+            <div class="font-bold text-[#181818] text-lg leading-snug mb-2">Olomouc – Opava – Ostrava transit route</div>
+            <p class="text-[#505050] text-sm leading-relaxed">The town lies on the important I/45 and I/11 roads, which form a north–south corridor between Olomouc, Opava, Ostrava and the Polish border region.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== PÁS FOTEK ===================== -->
+    <div class="grid grid-cols-2 lg:grid-cols-4" aria-hidden="true">
+      <div class="aspect-[4/3] overflow-hidden">
+        <img
+          src="../photos/web/20260412_102046_KOZ_A7408287.jpg"
+          alt=""
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="aspect-[4/3] overflow-hidden">
+        <img
+          src="../photos/web/20260412_102202_KOZ_A7408304.jpg"
+          alt=""
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="aspect-[4/3] overflow-hidden">
+        <img
+          src="../photos/web/20260412_100850_KOZ_A7408258.jpg"
+          alt=""
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="aspect-[4/3] overflow-hidden">
+        <img
+          src="../photos/web/20260412_101226_KOZ_A7408272.jpg"
+          alt=""
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div><!-- ===================== KLIENTI ===================== -->
+    <section
+      id="klienti"
+      class="py-10 lg:py-14 bg-[#F5F5F5]"
+      aria-labelledby="h2-klienti"
+    >
+      <div class="max-w-container mx-auto px-4 lg:px-8">
+
+        <div class="text-center mb-12" data-reveal>
+          <p class="text-[#E01020] text-xs font-semibold uppercase tracking-widest mb-3">References</p>
+          <h2
+            id="h2-klienti"
+            class="text-3xl lg:text-4xl font-bold text-[#181818]"
+          >
+            Our clients
+          </h2>
+        </div>
+
+        <ul
+          class="grid grid-cols-2 md:grid-cols-4 gap-8 list-none"
+          aria-label="Client list"
+        >
+          <li class="flex items-center justify-center py-6" data-reveal>
+            <a href="https://www.linaset.cz/" target="_blank" rel="noopener noreferrer" aria-label="LINASET a.s. — open website">
+              <img src="../1.png" alt="LINASET a.s."
+                class="max-h-36 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+            </a>
+          </li>
+          <li class="flex items-center justify-center py-6" data-reveal data-delay="1">
+            <a href="https://www.macco.cz/cz/" target="_blank" rel="noopener noreferrer" aria-label="MACCO, s.r.o. — open website">
+              <img src="../2.png" alt="MACCO, s.r.o."
+                class="max-h-36 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+            </a>
+          </li>
+          <li class="flex items-center justify-center py-6" data-reveal data-delay="2">
+            <a href="https://www.husqvarna.com/cz/" target="_blank" rel="noopener noreferrer" aria-label="Husqvarna — open website">
+              <img src="../3.png" alt="Husqvarna"
+                class="max-h-36 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+            </a>
+          </li>
+          <li class="flex items-center justify-center py-6" data-reveal data-delay="3">
+            <a href="https://www.optimtop.cz/" target="_blank" rel="noopener noreferrer" aria-label="OPTIMTOP — open website">
+              <img src="../4.png" alt="OPTIMTOP"
+                class="max-h-36 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </section><!-- ===================== VIDEO PÁS ===================== -->
+    <div class="w-full overflow-hidden block" style="max-height:38vw;min-height:220px;font-size:0;line-height:0;">
+      <video
+        class="w-full h-full object-cover block"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+      >
+        <source src="../photos/video short.MOV" type="video/quicktime" />
+        <source src="../photos/video short.MOV" type="video/mp4" />
+      </video>
+    </div><!-- ===================== KONTAKT ===================== -->
+    <section
+      id="kontakt"
+      class="py-20 lg:py-28 bg-[#181818]"
+      aria-labelledby="h2-kontakt"
+    >
+      <div class="max-w-container mx-auto px-4 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+
+          <!-- Kontaktní informace -->
+          <div data-reveal="left">
+            <p class="text-[#E01020] text-xs font-semibold uppercase tracking-widest mb-3">Kontakt</p>
+            <h2
+              id="h2-kontakt"
+              class="text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight"
+            >
+              Contact us
+            </h2>
+            <p class="text-white/70 leading-relaxed mb-10 text-lg">
+              Get in touch. We will be happy to prepare an offer that supports your business:
+            </p>
+
+            <address class="not-italic space-y-7">
+
+              <div>
+                <div class="text-white/40 text-xs uppercase tracking-widest mb-1.5">Address</div>
+                <a
+                  href="https://maps.google.com/?q=Zahradní+2004/46D,+792+01+Bruntál"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-white hover:text-[#E01020] transition-colors duration-150 text-base"
+                >
+                  Zahradní 2004/46D, 792 01 Bruntál 1, Czech Republic
+                </a>
+              </div>
+
+              <div>
+                <div class="text-white/40 text-xs uppercase tracking-widest mb-1.5">Phone</div>
+                <div class="space-y-1">
+                  <a href="tel:+420602565432" class="block text-white hover:text-[#E01020] transition-colors duration-150">
+                    +420 602 565 432
+                  </a>
+                  <a href="tel:+420777164097" class="block text-white hover:text-[#E01020] transition-colors duration-150">
+                    +420 777 164 097
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-white/40 text-xs uppercase tracking-widest mb-1.5">E-mail</div>
+                <a
+                  href="mailto:karla.kleinova@karla.cz"
+                  class="text-white hover:text-[#E01020] transition-colors duration-150"
+                >
+                  karla.kleinova@karla.cz
+                </a>
+              </div>
+
+              <div>
+                <div class="text-white/40 text-xs uppercase tracking-widest mb-1.5">Opening hours</div>
+                <div class="text-white">Monday–Friday: 6:00–15:00</div>
+              </div>
+
+            </address>
+          </div>
+
+          <!-- Formulář -->
+          <div data-reveal="right">
+            <form
+              id="contact-form"
+              action="https://formspree.io/f/mbdqnqvp"
+              method="POST"
+              novalidate
+              class="space-y-5"
+              aria-label="Contact form — send an enquiry"
+            >
+              <!-- Honeypot (anti-spam) — Formspree _gotcha -->
+              <input type="text" name="_gotcha" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off">
+
+              <!-- Název firmy (povinné) -->
+              <div>
+                <label for="firma" class="block text-white text-sm font-medium mb-1.5">
+                  Company name
+                  <span class="text-[#E01020]" aria-label="required field">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="firma"
+                  name="firma"
+                  required
+                  maxlength="200"
+                  autocomplete="organization"
+                  class="form-input w-full bg-white/10 border border-white/20 text-white px-4 py-3 text-sm transition-colors duration-150"
+                  placeholder="Your company name"
+                  aria-required="true"
+                  aria-describedby="firma-error"
+                >
+                <span id="firma-error" class="hidden text-[#E01020] text-xs mt-1.5 block" role="alert"></span>
+              </div>
+
+              <!-- Kontaktní osoba (povinné) -->
+              <div>
+                <label for="osoba" class="block text-white text-sm font-medium mb-1.5">
+                  Contact person
+                  <span class="text-[#E01020]" aria-label="required field">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="osoba"
+                  name="osoba"
+                  required
+                  maxlength="200"
+                  autocomplete="name"
+                  class="form-input w-full bg-white/10 border border-white/20 text-white px-4 py-3 text-sm transition-colors duration-150"
+                  placeholder="Full name"
+                  aria-required="true"
+                  aria-describedby="osoba-error"
+                >
+                <span id="osoba-error" class="hidden text-[#E01020] text-xs mt-1.5 block" role="alert"></span>
+              </div>
+
+              <!-- E-mail (povinné) -->
+              <div>
+                <label for="email" class="block text-white text-sm font-medium mb-1.5">
+                  E-mail
+                  <span class="text-[#E01020]" aria-label="required field">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  maxlength="320"
+                  autocomplete="email"
+                  class="form-input w-full bg-white/10 border border-white/20 text-white px-4 py-3 text-sm transition-colors duration-150"
+                  placeholder="you@company.com"
+                  aria-required="true"
+                  aria-describedby="email-error"
+                >
+                <span id="email-error" class="hidden text-[#E01020] text-xs mt-1.5 block" role="alert"></span>
+              </div>
+
+              <!-- Telefon (volitelné) -->
+              <div>
+                <label for="telefon" class="block text-white text-sm font-medium mb-1.5">
+                  Phone
+                  <span class="text-white/40 text-xs font-normal">(optional)</span>
+                </label>
+                <input
+                  type="tel"
+                  id="telefon"
+                  name="telefon"
+                  maxlength="30"
+                  autocomplete="tel"
+                  class="form-input w-full bg-white/10 border border-white/20 text-white px-4 py-3 text-sm transition-colors duration-150"
+                  placeholder="+420 000 000 000"
+                  aria-describedby="telefon-error"
+                >
+                <span id="telefon-error" class="hidden text-[#E01020] text-xs mt-1.5 block" role="alert"></span>
+              </div>
+
+              <!-- Zpráva -->
+              <div>
+                <label for="zprava" class="block text-white text-sm font-medium mb-1.5">
+                  Message
+                  <span class="text-white/40 text-xs font-normal">(optional)</span>
+                </label>
+                <textarea
+                  id="zprava"
+                  name="zprava"
+                  rows="4"
+                  maxlength="2000"
+                  class="form-input w-full bg-white/10 border border-white/20 text-white px-4 py-3 text-sm transition-colors duration-150 resize-none"
+                  placeholder="Describe your requirements or questions…"
+                ></textarea>
+              </div>
+
+              <!-- Služby — TODO -->
+              <!--
+                TODO: Přidat checkbox group se službami.
+                Hodnoty/labely doplnit do docs/content-source.md a pak renderovat zde.
+                Příklad struktury:
+                <fieldset>
+                  <legend class="text-white text-sm font-medium mb-2">Mám zájem o</legend>
+                  <label><input type="checkbox" name="sluzby" value="TODO"> TODO</label>
+                </fieldset>
+              -->
+
+              <!-- GDPR souhlas (povinné) -->
+              <div>
+                <div class="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="gdpr"
+                    name="gdpr"
+                    required
+                    class="mt-0.5 w-4 h-4 flex-shrink-0 accent-[#E01020] cursor-pointer"
+                    aria-required="true"
+                    aria-describedby="gdpr-error"
+                  >
+                  <label for="gdpr" class="text-white/70 text-sm leading-relaxed cursor-pointer">
+                    I consent to the processing of my personal data by Karla Logistic for the purpose of handling my enquiry.
+                    <a
+                      href="gdpr.html"
+                      class="text-[#E01020] hover:underline"
+                      target="_blank"
+                      rel="noopener"
+                    >Privacy Policy</a>.
+                    <span class="text-[#E01020]" aria-label="required field">*</span>
+                  </label>
+                </div>
+                <span id="gdpr-error" class="hidden text-[#E01020] text-xs mt-1.5 ml-7 block" role="alert"></span>
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                id="submit-btn"
+                class="w-full bg-[#E01020] text-white font-semibold py-4 text-sm hover:bg-[#C00E1C] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Send enquiry
+              </button>
+
+              <!-- Stavové zprávy -->
+              <div
+                id="form-success"
+                class="hidden bg-green-500/15 border border-green-500/30 text-green-400 px-4 py-3 text-sm"
+                role="status"
+                aria-live="polite"
+              >
+                Your message has been sent. We will get back to you soon.
+              </div>
+              <div
+                id="form-error"
+                class="hidden bg-[#E01020]/15 border border-[#E01020]/30 text-[#E01020] px-4 py-3 text-sm"
+                role="alert"
+                aria-live="assertive"
+              >
+                An error occurred while sending. Please contact us at
+                <a href="tel:+420602565432" class="underline">+420 602 565 432</a>
+                or
+                <a href="mailto:karla.kleinova@karla.cz" class="underline">karla.kleinova@karla.cz</a>.
+              </div>
+
+              <p class="text-white/30 text-xs">
+                Fields marked <span class="text-[#E01020]">*</span> are required.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PATIČKA ===================== -->
+  <footer class="bg-[#0F0F0F] border-t border-white/5" aria-label="Page footer">
+    <div class="max-w-container mx-auto px-4 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="../Untitled design (3).png" alt="Karla Logistic" class="h-6 w-auto" loading="lazy" width="24" height="24">
+        <span class="text-white/40 text-sm">Karla Logistic &nbsp;·&nbsp; Zahradní 2004/46D, 792 01 Bruntál 1</span>
+      </div>
+      <span class="text-white/25 text-xs">© 2026 Karla spol. s r.o. — All rights reserved</span>
+    </div>
+    <div class="border-t border-white/5">
+      <div class="max-w-container mx-auto px-4 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="text-white/30 text-xs">Legal information</span>
+        <nav aria-label="Legal information" class="flex gap-6">
+          <a href="gdpr.html" target="_blank" rel="noopener noreferrer" class="text-white/30 text-xs hover:text-white/60 transition-colors duration-150">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ── Scroll reveal ─────────────────────────────────────────────────
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -56px 0px' });
+      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+        io.observe(el);
+      });
+    }());
+
+    // ── Count-up animace ──────────────────────────────────────────────
+    (function () {
+      var DURATION = 1600;
+
+      function formatValue(n, format) {
+        var rounded = Math.round(n);
+        if (format === 'thousands') {
+          if (rounded >= 1000) {
+            return Math.floor(rounded / 1000) + ',' + String(rounded % 1000).padStart(3, '0');
+          }
+          return String(rounded);
+        }
+        if (format === 'percent') return rounded + '%';
+        if (format === 'iso')     return 'ISO\u00a0' + rounded;
+        return String(rounded);
+      }
+
+      function runCountUp(el) {
+        var target = parseInt(el.dataset.countup, 10);
+        var format = el.dataset.format || '';
+        var start  = performance.now();
+        var raf;
+
+        function step(now) {
+          var t       = Math.min((now - start) / DURATION, 1);
+          var eased   = 1 - Math.pow(1 - t, 3);       /* cubic ease-out */
+          el.textContent = formatValue(eased * target, format);
+          if (t < 1) { raf = requestAnimationFrame(step); }
+        }
+
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(step);
+        el._countRaf = raf;
+      }
+
+      function resetCountUp(el) {
+        if (el._countRaf) cancelAnimationFrame(el._countRaf);
+        el.textContent = formatValue(0, el.dataset.format || '');
+      }
+
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCountUp(entry.target);
+          } else {
+            resetCountUp(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('[data-countup]').forEach(function (el) {
+        cio.observe(el);
+      });
+    }());
+
+    // ── Mobilní menu ──────────────────────────────────────────────────
+    const menuBtn  = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen  = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    // Zavřít menu při kliku mimo
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // ── Formulář ─────────────────────────────────────────────────────
+    const form       = document.getElementById('contact-form');
+    const submitBtn  = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('form-success');
+    const errorMsg   = document.getElementById('form-error');
+
+    /** Definice validačních pravidel */
+    const rules = {
+      firma:   { required: true,  maxLength: 200, label: 'Company name' },
+      osoba:   { required: true,  maxLength: 200, label: 'Contact person' },
+      email:   { required: true,  maxLength: 320, type: 'email', label: 'E-mail' },
+      telefon: { required: false, maxLength: 30,  label: 'Phone' },
+      gdpr:    { required: true,  type: 'checkbox', label: 'GDPR consent' },
+    };
+
+    function showError(id, msg) {
+      const errEl = document.getElementById(id + '-error');
+      const input = document.getElementById(id);
+      if (!errEl || !input) return;
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+      input.setAttribute('aria-invalid', 'true');
+      input.style.borderColor = '#E01020';
+    }
+
+    function clearError(id) {
+      const errEl = document.getElementById(id + '-error');
+      const input = document.getElementById(id);
+      if (!errEl || !input) return;
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+      input.setAttribute('aria-invalid', 'false');
+      input.style.borderColor = '';
+    }
+
+    function validateField(id) {
+      const rule  = rules[id];
+      if (!rule) return true;
+      const input = document.getElementById(id);
+      if (!input) return true;
+
+      if (rule.type === 'checkbox') {
+        if (rule.required && !input.checked) {
+          showError(id, 'Consent to the processing of personal data is required.');
+          return false;
+        }
+      } else {
+        const val = input.value.trim();
+        if (rule.required && !val) {
+          showError(id, `The "${rule.label}" field is required.`);
+          return false;
+        }
+        if (val && rule.maxLength && val.length > rule.maxLength) {
+          showError(id, `Maximum length is ${rule.maxLength} characters.`);
+          return false;
+        }
+        if (rule.type === 'email' && val) {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+            showError(id, 'Please enter a valid e-mail address (e.g. name@company.com).');
+            return false;
+          }
+        }
+      }
+      clearError(id);
+      return true;
+    }
+
+    // onBlur validace
+    Object.keys(rules).forEach(id => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const event = rules[id].type === 'checkbox' ? 'change' : 'blur';
+      input.addEventListener(event, () => validateField(id));
+    });
+
+    // onSubmit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Honeypot check (_gotcha — Formspree)
+      const hp = form.querySelector('input[name="_gotcha"]');
+      if (hp && hp.value.trim()) return; // bot detected — tichý fail
+
+      // Validace všech polí
+      let valid = true;
+      Object.keys(rules).forEach(id => {
+        if (!validateField(id)) valid = false;
+      });
+      if (!valid) return;
+
+      // Skrytí předchozích stavových zpráv
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const FORM_ENDPOINT = 'https://formspree.io/f/mbdqnqvp';
+
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            firma:       document.getElementById('firma').value.trim(),
+            osoba:       document.getElementById('osoba').value.trim(),
+            email:       document.getElementById('email').value.trim(),
+            telefon:     document.getElementById('telefon').value.trim(),
+            zprava:      document.getElementById('zprava').value.trim(),
+            jazyk:       'en',
+            submittedAt: new Date().toISOString(),
+          }),
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        form.reset();
+        successMsg.classList.remove('hidden');
+        submitBtn.textContent = 'Sent ✓';
+      } catch (err) {
+        console.error('Form submit error:', err);
+        errorMsg.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send enquiry';
+      }
+    });
+  </script>
+
+</body>
+</html>
